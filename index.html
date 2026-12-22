@@ -7,53 +7,20 @@
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:#0b201d;color:#f1eee4;font:15px/1.5 system-ui,sans-serif}
-#setup{height:100%;display:grid;place-content:center;gap:12px;padding:24px;width:min(460px,100%);margin:auto}
-h1{font:600 32px Georgia,serif;color:#e0bd78}
-input,button,a{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #2b4a43;background:#122e29;color:inherit;text-decoration:none}
-button{cursor:pointer}.gold{background:#e0bd78;color:#0b201d;font-weight:700}
-#app{height:100%;display:flex;flex-direction:column}
-nav{display:flex;gap:8px;justify-content:flex-end;padding:6px}
-nav a,nav button{padding:4px 10px;font-size:13px}
+body{background:#0b201d;color:#f1eee4;font:15px/1.5 system-ui,sans-serif;display:flex;flex-direction:column}
+nav{display:flex;justify-content:flex-end;padding:6px}
+a{padding:4px 10px;font-size:13px;border-radius:10px;border:1px solid #2b4a43;background:#122e29;color:inherit;text-decoration:none}
 iframe{flex:1;border:0;width:100%}
-[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<form id="setup" hidden>
-  <h1>Habit Atelier</h1>
-  <label for="url">Paste your Apps Script web app link. You only need to do this once on each device.</label>
-  <input id="url" type="url" placeholder="https://script.google.com/macros/s/…/exec" required>
-  <p id="error" role="alert"></p>
-  <button class="gold">Save link</button>
-</form>
-<div id="app" hidden>
-  <nav><a id="direct" target="_blank" rel="noopener">Open directly</a><button id="change">Change link</button></nav>
-  <iframe id="frame" title="Habit tracker"></iframe>
-</div>
+<nav><a id="direct" target="_blank" rel="noopener">Open directly</a></nav>
+<iframe id="frame" title="Habit tracker"></iframe>
 <script>
-const $ = id => document.getElementById(id);
-const valid = u => /^https:\/\/script\.google\.com\/(a\/(macros\/)?[^\/]+|macros)\/s\/[\w-]+\/exec$/.test(u);
-let saved = '';
-try { saved = localStorage.getItem('appUrl') || ''; } catch (e) {}
-function open_(u) {
-  $('setup').hidden = true; $('app').hidden = false;
-  $('frame').src = $('direct').href = u;
-}
-function setup() {
-  $('app').hidden = true; $('setup').hidden = false;
-  $('frame').removeAttribute('src'); $('url').value = saved;
-}
-$('setup').onsubmit = e => {
-  e.preventDefault();
-  const u = $('url').value.trim();
-  if (!valid(u)) { $('error').textContent = 'Use the deployment link that ends in /exec.'; return; }
-  saved = u; $('error').textContent = '';
-  try { localStorage.setItem('appUrl', u); } catch (e) {}
-  open_(u);
-};
-$('change').onclick = setup;
-valid(saved) ? open_(saved) : setup();
+// Paste your Apps Script link (ends in /exec) between the quotes below.
+const APP_URL = 'https://script.google.com/macros/s/AKfycbyeiCq6hqpWw5QGNcv-c40ts5rPmXUaZEaszTQVrqLi-21Oq4Bie6nLVFs3qsSbUTycgQ/exec';
+
+document.getElementById('frame').src = document.getElementById('direct').href = APP_URL;
 </script>
 </body>
 </html>
